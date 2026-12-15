@@ -1,12 +1,7 @@
-@import '@fontsource/roboto/latin-300.css';
 @import '@fontsource/roboto/latin-400.css';
-@import '@fontsource/roboto/latin-400-italic.css';
 @import '@fontsource/roboto/latin-500.css';
 @import '@fontsource/roboto/latin-700.css';
-@import '@fontsource/roboto/latin-900.css';
 @import '@fontsource/roboto-mono/latin-400.css';
-@import '@fontsource/roboto-mono/latin-500.css';
-@import '@fontsource/roboto-mono/latin-600.css';
 @import '@fontsource/roboto-mono/latin-700.css';
 
 @tailwind base;
@@ -37,8 +32,10 @@
     @apply border-border;
   }
 
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -55,34 +52,27 @@
 }
 
 @layer components {
-  .portfolio-shell { @apply mx-auto max-w-[1440px] px-5 pb-10 md:px-10 lg:grid lg:grid-cols-[180px_1fr] lg:gap-10 lg:px-14; }
-  .site-nav { @apply sticky top-0 z-40 col-span-full flex h-20 items-center justify-between border-b border-black bg-background/95 backdrop-blur-sm lg:grid lg:grid-cols-[180px_1fr] lg:gap-10; }
+  .portfolio-shell { @apply mx-auto max-w-[1240px] px-5 pb-4 md:px-10 lg:px-14; }
+  .site-nav { @apply sticky top-0 z-40 flex h-16 items-center justify-between border-b border-black bg-background md:h-20; }
   .site-mark { @apply font-mono text-xl font-black tracking-[-0.08em]; }
-  .site-mark span { @apply text-primary; }
-  .nav-links { @apply min-w-0 flex-1 items-center justify-end gap-1 overflow-x-auto; display: flex; scrollbar-width: none; }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-link { @apply shrink-0 border-b border-transparent px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-colors hover:border-primary hover:text-primary md:text-xs; }
-  .portfolio-content { @apply col-start-2 min-w-0; }
-  .portfolio-section { @apply scroll-mt-24 py-16 md:py-24; }
-  .hero-section { @apply pt-10 md:pt-16; }
-  .section-rule { @apply bg-black; }
-  .portfolio-section h2 { font-family: Georgia, 'Times New Roman', serif; @apply text-4xl font-normal tracking-[-0.045em] md:text-6xl; }
-  .portfolio-section > section > div:first-child::before { content: ''; @apply mb-5 block h-2 w-12 bg-primary; }
-  .portfolio-section > section > div:first-child { @apply mb-10 md:mb-14; }
-  .portfolio-section > section > div:first-child > p { @apply mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base; }
-
-  .minimal-card { @apply border-black bg-background shadow-none transition-[background-color,transform,box-shadow] duration-200; }
-  .minimal-card:hover { background-color: #fffdf9; box-shadow: 5px 5px 0 #3157FF; transform: translate(-2px, -2px); }
-  .capability-row { @apply transition-colors; }
-  .capability-row-1:hover { background: #dfe6ff; }
-  .capability-row-2:hover { background: #ffe0d8; }
-  .capability-row-3:hover { background: #fff0a8; }
-  .selected-project { @apply transition-colors; }
-  .selected-project:hover { @apply bg-primary text-primary-foreground; }
-  .selected-project:hover p { color: inherit; }
+  .site-mark span, .nav-link[href="#thesis"] { @apply text-primary; }
+  .nav-links { @apply flex items-center justify-between gap-5 md:gap-9; }
+  .nav-link, .eyebrow { @apply font-mono text-[11px] font-bold uppercase tracking-[0.14em] md:text-xs; }
+  .nav-link { @apply py-3 hover:text-primary hover:underline hover:underline-offset-4; }
+  .portfolio-section { @apply scroll-mt-20 py-10 md:py-14; }
+  .section-columns { @apply grid gap-6 border-t border-black md:grid-cols-[1fr_2fr] md:gap-12; }
+  .portfolio-shell h2 { @apply font-serif font-normal leading-none tracking-[-0.045em]; }
+  .portfolio-section h2 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  .portfolio-shell summary { @apply flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium hover:underline hover:underline-offset-4; }
+  .portfolio-shell summary::-webkit-details-marker { display: none; }
+  .portfolio-shell summary::after { content: '+'; @apply font-mono text-xl leading-none; }
+  .portfolio-shell details[open] > summary::after { content: '−'; }
+  .text-link { @apply text-sm font-medium underline decoration-primary underline-offset-4 hover:text-primary; }
+  .minimal-card { @apply border-black bg-background shadow-none; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .portfolio-section { animation: reveal 0.55s ease both; }
-  @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 639px) {
+  .site-nav { @apply h-20 flex-wrap content-center; }
+  .nav-links { @apply w-full gap-0; }
+  .nav-link { @apply text-[10px] tracking-wide; }
 }

@@ -1,11 +1,45 @@
-import logoImg from '../assets/a-dev-no-background.png'
+import { useEffect, useState } from 'react'
 
-function LoadingScreen({ progress, currentTask }) {
+const tasks = [
+  'Loading universe...',
+  'Booting up creativity...',
+  'Teaching AI to be humble...',
+  'Downloading more RAM...',
+  'Convincing bugs to become features...',
+  'Almost there, promise!',
+]
+
+function LoadingScreen({ children }) {
+  const [step, setStep] = useState(0)
+  const [finished, setFinished] = useState(false)
+
+  useEffect(() => {
+    if (finished) return
+
+    const finish = () => setFinished(true)
+    const timers = tasks.map((_, index) =>
+      setTimeout(() => setStep(index + 1), 300 + index * 500)
+    )
+    timers.push(setTimeout(finish, 300 + tasks.length * 500 + 400))
+    window.addEventListener('keydown', finish)
+    window.addEventListener('click', finish)
+
+    return () => {
+      timers.forEach(clearTimeout)
+      window.removeEventListener('keydown', finish)
+      window.removeEventListener('click', finish)
+    }
+  }, [finished])
+
+  if (finished) return children
+
+  const progress = Math.round(step / tasks.length * 100)
+  const currentTask = tasks[step - 1]
   return (
     <div className="fixed inset-0 grid place-items-center bg-background px-6">
       <div className="w-full max-w-md border-y border-black py-8 text-center">
         <div className="mx-auto mb-5 h-16 w-16 p-2">
-          <img src={logoImg} alt="Logo" className="h-full w-full object-contain" />
+          <img src="/a-dev-no-background.png" alt="" className="h-full w-full object-contain" />
         </div>
         <h1 className="text-2xl font-semibold">Alex De Pasquale</h1>
         <p className="mt-1 text-sm text-muted-foreground">Full-Stack & Mobile Developer</p>

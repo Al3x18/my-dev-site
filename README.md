@@ -4,11 +4,16 @@ Personal portfolio for showcasing my mobile and full-stack development work, tec
 
 Live at [alexdepasquale.dev](https://alexdepasquale.dev).
 
+## Optional intro
+
+Set `SHOW_LOADING_SCREEN` in `src/App.jsx` to `true` to show the original loading screen. The default is `false`, which opens the portfolio immediately. Click or press any key to skip the intro.
+
 ## Highlights
 
 - Minimal editorial design with responsive layouts
-- Expandable project and skill details
-- Interactive university knowledge section
+- Featured computer science thesis with architecture notes
+- Published apps, open-source libraries and technical contributions
+- Compact skills overview and expandable university coursework
 - Project, profile, and contact links
 - Local Roboto and Roboto Mono fonts
 - Legal pages for Race Room and W-Quake
