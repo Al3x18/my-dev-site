@@ -10,7 +10,7 @@ import Education from './components/Education'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
-const SHOW_LOADING_SCREEN = false
+const SHOW_LOADING_SCREEN = true
 
 function Portfolio() {
   useLayoutEffect(() => {

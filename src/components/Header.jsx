@@ -16,7 +16,10 @@ function Header() {
       <div className="border-t border-black pt-5 lg:border-l lg:border-t-0 lg:pb-1 lg:pl-6">
         <p className="eyebrow mb-3">Based in Italy</p>
         <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-          I build mobile apps and the services behind them. My work ranges from Formula 1 telemetry in Swift to a local AI assistant for home banking.
+          I’m a computer science student and the developer behind{' '}
+          <a className="text-link text-foreground" href="#raceroom">Race Room</a>,
+          a Formula 1 app with 500+ downloads on Google Play. For my thesis, I’m building
+          an AI banking assistant that runs locally.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
           <a href={`mailto:${email}`}><Button asChild size="sm">Email me</Button></a>

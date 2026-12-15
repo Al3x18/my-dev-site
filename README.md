@@ -6,7 +6,7 @@ Live at [alexdepasquale.dev](https://alexdepasquale.dev).
 
 ## Optional intro
 
-Set `SHOW_LOADING_SCREEN` in `src/App.jsx` to `true` to show the original loading screen. The default is `false`, which opens the portfolio immediately. Click or press any key to skip the intro.
+The loading screen is enabled by default. Click or press any key to skip it. Set `SHOW_LOADING_SCREEN` in `src/App.jsx` to `false` to open the portfolio immediately.
 
 ## Highlights
 

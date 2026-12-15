@@ -60,7 +60,7 @@
   .nav-link, .eyebrow { @apply font-mono text-[11px] font-bold uppercase tracking-[0.14em] md:text-xs; }
   .nav-link { @apply py-3 hover:text-primary hover:underline hover:underline-offset-4; }
   .portfolio-section { @apply scroll-mt-20 py-10 md:py-14; }
-  .section-columns { @apply grid gap-6 border-t border-black md:grid-cols-[1fr_2fr] md:gap-12; }
+  .section-columns { @apply grid gap-6 border-black md:border-t md:grid-cols-[1fr_2fr] md:gap-12; }
   .portfolio-shell h2 { @apply font-serif font-normal leading-none tracking-[-0.045em]; }
   .portfolio-section h2 { @apply text-4xl md:text-5xl lg:text-6xl; }
   .portfolio-shell summary { @apply flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium hover:underline hover:underline-offset-4; }

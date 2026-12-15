@@ -17,16 +17,23 @@ function LoadingScreen({ children }) {
     if (finished) return
 
     const finish = () => setFinished(true)
+    const skipWithKey = (event) => {
+      // Avoid scrolling the newly mounted portfolio with the same keystroke.
+      if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault()
+      }
+      finish()
+    }
     const timers = tasks.map((_, index) =>
       setTimeout(() => setStep(index + 1), 300 + index * 500)
     )
     timers.push(setTimeout(finish, 300 + tasks.length * 500 + 400))
-    window.addEventListener('keydown', finish)
+    window.addEventListener('keydown', skipWithKey)
     window.addEventListener('click', finish)
 
     return () => {
       timers.forEach(clearTimeout)
-      window.removeEventListener('keydown', finish)
+      window.removeEventListener('keydown', skipWithKey)
       window.removeEventListener('click', finish)
     }
   }, [finished])
