@@ -1,10 +1,10 @@
-import { github } from '@/content/profile'
+import { github, raceRoomDownloads } from '@/content/profile'
 
 const projects = [
   {
     id: 'raceroom',
     name: 'Race Room',
-    label: 'Android app · 500+ downloads',
+    label: `Android app · ${raceRoomDownloads} downloads`,
     description: 'I built and published a Flutter app for following Formula 1 weekends. Fans can check session times, compare standings and look up results from past seasons.',
     stack: 'Flutter · Dart · Python · FastF1',
     links: [
