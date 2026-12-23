@@ -22,7 +22,7 @@ const projects = [
     name: 'SwiftF1Telemetry',
     label: 'Swift package · Open source',
     description: 'I wrote a native Swift library that processes Formula 1 telemetry on the device. It turns timing archives into chart data for comparing two drivers over a lap.',
-    stack: 'Swift · SwiftPM · Async/await · Codable',
+    stack: 'Swift · Swift Concurrency · Data Processing · Disk Caching',
     links: [
       ['GitHub', `${github}/SwiftF1Telemetry`],
       ['Swift Package Index', 'https://swiftpackageindex.com/Al3x18/SwiftF1Telemetry'],
