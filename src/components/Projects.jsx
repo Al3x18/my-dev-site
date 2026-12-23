@@ -6,7 +6,7 @@ const projects = [
     name: 'Race Room',
     label: `Android app · ${raceRoomDownloads} downloads`,
     description: 'I built and published a Flutter app for following Formula 1 weekends. Fans can check session times, compare standings and look up results from past seasons.',
-    stack: 'Flutter · Dart · Python · FastF1',
+    stack: 'Flutter · Dart · GetX · Python · FastAPI · FastF1',
     links: [
       ['Google Play', 'https://play.google.com/store/apps/details?id=com.adp.raceRoom'],
       ['Telemetry API', `${github}/f1-race-room-backend`],
