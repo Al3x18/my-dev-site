@@ -58,21 +58,22 @@
   .site-mark span, .nav-link[href="#thesis"] { @apply text-primary; }
   .nav-links { @apply flex items-center justify-between gap-5 md:gap-9; }
   .nav-link, .eyebrow { @apply font-mono text-[11px] font-bold uppercase tracking-[0.14em] md:text-xs; }
-  .nav-link { @apply py-3 hover:text-primary hover:underline hover:underline-offset-4; }
+  .nav-link { @apply py-3 underline-offset-4 transition-colors hover:text-primary hover:underline; }
   .portfolio-section { @apply scroll-mt-20 py-10 md:py-14; }
   .section-columns { @apply grid gap-6 border-black md:border-t md:grid-cols-[1fr_2fr] md:gap-12; }
   .portfolio-shell h2 { @apply font-serif font-normal leading-none tracking-[-0.045em]; }
   .portfolio-section h2 { @apply text-4xl md:text-5xl lg:text-6xl; }
-  .portfolio-shell summary { @apply flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium hover:underline hover:underline-offset-4; }
+  .portfolio-shell summary { @apply flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-offset-4; }
   .portfolio-shell summary::-webkit-details-marker { display: none; }
   .portfolio-shell summary::after { content: '+'; @apply font-mono text-xl leading-none; }
   .portfolio-shell details[open] > summary::after { content: '−'; }
-  .text-link { @apply text-sm font-medium underline decoration-primary underline-offset-4 hover:text-primary; }
+  .text-link { @apply text-sm font-medium underline decoration-primary underline-offset-4 transition-colors hover:text-primary hover:decoration-2; }
+  p .text-link { font-size: inherit; }
   .minimal-card { @apply border-black bg-background shadow-none; }
 }
 
 @media (max-width: 639px) {
-  .site-nav { @apply h-20 flex-wrap content-center; }
+  .site-nav { @apply h-20 flex-wrap content-center pt-2; }
   .nav-links { @apply w-full gap-0; }
   .nav-link { @apply text-[10px] tracking-wide; }
 }

@@ -5,7 +5,7 @@ function Education() {
     <section id="education" className="portfolio-section section-columns" aria-labelledby="education-title">
       <h2 id="education-title">Education</h2>
       <div>
-        <p className="eyebrow text-primary">Bachelor’s degree · In progress</p>
+        <p className="eyebrow text-primary">Bachelor’s degree</p>
         <h3 className="mt-2 font-serif text-3xl tracking-tight">Computer Science (L-31)</h3>
         <p className="mt-3">Thesis project · <a className="text-link" href="#thesis">AI Harness Bank Chat</a></p>
         <details className="mt-6 border-y border-black">

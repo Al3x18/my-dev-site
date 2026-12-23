@@ -1,12 +1,12 @@
-import { github } from '@/content/profile'
+import { github, raceRoomDownloads } from '@/content/profile'
 
 const projects = [
   {
     id: 'raceroom',
     name: 'Race Room',
-    label: 'Android app · 500+ downloads',
+    label: `Android app · ${raceRoomDownloads} downloads`,
     description: 'I built and published a Flutter app for following Formula 1 weekends. Fans can check session times, compare standings and look up results from past seasons.',
-    stack: 'Flutter · Dart · Python · FastF1',
+    stack: 'Flutter · Dart · GetX · Python · FastAPI · FastF1',
     links: [
       ['Google Play', 'https://play.google.com/store/apps/details?id=com.adp.raceRoom'],
       ['Telemetry API', `${github}/f1-race-room-backend`],
@@ -22,7 +22,7 @@ const projects = [
     name: 'SwiftF1Telemetry',
     label: 'Swift package · Open source',
     description: 'I wrote a native Swift library that processes Formula 1 telemetry on the device. It turns timing archives into chart data for comparing two drivers over a lap.',
-    stack: 'Swift · SwiftPM · Async/await · Codable',
+    stack: 'Swift · Swift Concurrency · Data Processing · Disk Caching',
     links: [
       ['GitHub', `${github}/SwiftF1Telemetry`],
       ['Swift Package Index', 'https://swiftpackageindex.com/Al3x18/SwiftF1Telemetry'],
